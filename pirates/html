@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Online Examination System</h1>
+
+    <div class="exam-card">
+        <h2>AI Basics Test</h2>
+        <p>Duration: 1 Minute</p>
+        <button onclick="startExam()">Start Exam</button>
+    </div>
+</div>
+
+<script>
+function startExam() {
+    window.location.href = "exam.html";
+}
+</script>
+
+</body>
+</html>

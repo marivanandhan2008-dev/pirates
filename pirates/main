@@ -1,0 +1,93 @@
+let questions = [
+    {
+        q: "What is Artificial Intelligence?",
+        options: ["Machine Learning", "Human Intelligence", "Computer Simulation of Intelligence", "None"],
+        answer: 2
+    },
+    {
+        q: "Which language is used in AI?",
+        options: ["Python", "HTML", "CSS", "None"],
+        answer: 0
+    },
+    {
+        q: "What is Machine Learning?",
+        options: ["Learning by humans", "Learning by machines", "Manual coding", "None"],
+        answer: 1
+    }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function loadQuestion() {
+    let q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    let optionsHTML = "";
+    q.options.forEach((opt, i) => {
+        optionsHTML += `
+            <label>
+                <input type="radio" name="option" value="${i}"
+                ${answers[current] === i ? "checked" : ""}>
+                ${opt}
+            </label><br>
+        `;
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function saveAnswer() {
+    let selected = document.querySelector('input[name="option"]:checked');
+    if (selected) {
+        answers[current] = parseInt(selected.value);
+    }
+}
+
+function nextQuestion() {
+    saveAnswer();
+    if (current < questions.length - 1) {
+        current++;
+        loadQuestion();
+    }
+}
+
+function prevQuestion() {
+    saveAnswer();
+    if (current > 0) {
+        current--;
+        loadQuestion();
+    }
+}
+
+function createNavPanel() {
+    let panel = document.getElementById("navPanel");
+
+    for (let i = 0; i < questions.length; i++) {
+        let btn = document.createElement("button");
+        btn.innerText = i + 1;
+
+        btn.onclick = () => {
+            current = i;
+            loadQuestion();
+        };
+
+        panel.appendChild(btn);
+    }
+}
+
+// ⏱ Timer
+let time = 60;
+let timer = setInterval(() => {
+    time--;
+    document.getElementById("timer").innerText = "Time: " + time;
+
+    if (time <= 0) {
+        clearInterval(timer);
+        alert("Exam Finished!");
+    }
+}, 1000);
+
+// Init
+createNavPanel();
+loadQuestion();
